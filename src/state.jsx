@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import * as seed from './data/mock'
-import { clock, fullName, todayISO } from './utils'
+import { clock, fullName, splitName, todayISO, usernameOf } from './utils'
 
-const KEY = 'igabay-demo-db-v2'
+const KEY = 'igabay-demo-db-v3'
 const Ctx = createContext(null)
 const EMPTY_DRAFT = { slotId: null, rebookId: null, step: null }
 
@@ -10,7 +10,7 @@ function freshDb() {
   const db = structuredClone({
     users: seed.users, profiles: seed.studentProfiles, slots: seed.slots, appointments: seed.appointments,
     assessments: seed.assessments, caseRecords: seed.caseRecords, followUps: seed.followUps,
-    peerTalks: seed.peerTalks, emails: seed.emails, botLog: {}, session: null, draft: EMPTY_DRAFT,
+    peerTalks: seed.peerTalks, emails: seed.emails, contacts: seed.contacts, botLog: {}, session: null, draft: EMPTY_DRAFT, flash: '',
   })
   db.slots.forEach((s) => {
     if (seed.bookedSlotIds.includes(s.id) || (seed.fullyBookedDates.includes(s.date) && s.status === 'open')) s.status = 'booked'
@@ -71,13 +71,15 @@ export function AppProvider({ children }) {
     return {
       login(email, password, role) {
         const d = ref.current
-        const u = d.users.find((x) => x.email.toLowerCase() === email.trim().toLowerCase())
+        const who = email.trim().toLowerCase()
+        const u = d.users.find((x) => x.email.toLowerCase() === who || usernameOf(x).toLowerCase() === who)
         if (!u || password !== (u.password || seed.DEMO_PASSWORD) || (role && u.role !== role)) return { ok: false, error: 'Incorrect email or password' }
         if (u.status !== 'active') return { ok: false, error: 'This account is deactivated', detail: 'Please contact the guidance office.' }
         mutate((x) => { x.session = u.id })
         return { ok: true, user: u }
       },
       logout: () => mutate((d) => { d.session = null; d.draft = { ...EMPTY_DRAFT } }),
+      clearFlash: () => mutate((d) => { d.flash = '' }),
       resetDemo() { const f = freshDb(); ref.current = f; setDb(f); try { sessionStorage.removeItem(KEY) } catch { /* ignore */ } },
 
       // ----- student chat (Figma S03 to S08, R03, R05, R06) -----
@@ -105,7 +107,7 @@ export function AppProvider({ children }) {
             { id: 2, from: 'kaabag', text: `Hi ${s.firstName}, I'm a Kaabag. What would you like to talk about?`, at: clock() },
           ],
         })
-        push(d, studentId, { kind: 'me', text: TEXT.peer }, { kind: 'talk', talkId: id })
+        push(d, studentId, { kind: 'talk', talkId: id })
       }),
       submitAssessment: (studentId, scores, concern) => mutate((d) => {
         d.assessments[studentId] = { scores, concern, submittedAt: todayISO() }
@@ -224,14 +226,72 @@ export function AppProvider({ children }) {
         Object.entries(changes).forEach(([id, status]) => { const s = slotOf(d, id); if (s && s.status !== 'booked') s.status = status })
       }),
 
-      // ----- Guidance Counselor (Figma C01 to C06) -----
+      // ----- Guidance Counselor (Figma C01 to C06, follow-ups) -----
       recordOutcome: (appointmentId, status, notes, followUpDate, followUpTime) => mutate((d) => {
         const a = d.appointments.find((x) => x.id === appointmentId)
         a.status = status
         const cid = nextId(d.caseRecords)
         const need = Boolean(followUpDate)
         d.caseRecords.push({ id: cid, appointmentId, outcomeNotes: notes, followUpNeeded: need, sessionStatus: need ? 'follow-up' : status, recordedAt: todayISO(), followUpDate, followUpTime })
+        if (need) d.followUps.push({ id: nextId(d.followUps), caseRecordId: cid, studentId: a.studentId, sessionDate: slotOf(d, a.slotId).date, followUpDate, followUpTime: followUpTime || '09:00', status: 'upcoming', progress: [] })
       }),
+      changeFollowUp: (id, date, time) => mutate((d) => {
+        const f = d.followUps.find((x) => x.id === id)
+        f.followUpDate = date; f.followUpTime = time
+        if (f.status === 'missed') f.status = 'upcoming'
+      }),
+      recordProgress: (id, note) => mutate((d) => {
+        const f = d.followUps.find((x) => x.id === id)
+        f.progress.push({ id: nextId(f.progress), date: todayISO(), note })
+        f.status = 'completed'
+      }),
+
+      // ----- Sign up, forgot password, profile settings (Figma W01 to W05, PS01 to PS20) -----
+      signUp(form) {
+        const d = ref.current
+        const email = form.email.trim().toLowerCase()
+        if (d.users.some((u) => u.email.toLowerCase() === email)) return { ok: false, reason: 'used' }
+        mutate((x) => {
+          const id = nextId(x.users)
+          const { firstName, lastName } = splitName(form.fullName)
+          x.users.push({ id, email, username: email.split('@')[0], firstName, lastName, contactNumber: form.contact, role: 'student', status: 'active', createdAt: todayISO(), password: form.password })
+          x.profiles[id] = { sex: form.sex, yearLevel: form.yearLevel, course: form.course.trim() }
+          x.contacts[id] = [{ id: 1, kind: 'mobile', value: form.contact, addedAt: todayISO() }]
+        })
+        return { ok: true }
+      },
+      findAccount(text) {
+        const who = text.trim().toLowerCase()
+        const u = ref.current.users.find((x) => x.status === 'active' && (x.email.toLowerCase() === who || usernameOf(x).toLowerCase() === who))
+        return u ? u.id : null
+      },
+      resetPassword: (userId, password) => mutate((d) => {
+        const u = d.users.find((x) => x.id === userId)
+        u.password = password; u.passwordChangedAt = todayISO()
+        d.session = null; d.flash = 'Your password was changed. Sign in with your new password.'
+      }),
+      changePassword(userId, current, next) {
+        const u = ref.current.users.find((x) => x.id === userId)
+        if (current !== (u.password || seed.DEMO_PASSWORD)) return false
+        mutate((d) => {
+          const x = d.users.find((y) => y.id === userId)
+          x.password = next; x.passwordChangedAt = todayISO()
+          d.session = null; d.draft = { ...EMPTY_DRAFT }; d.flash = 'Your password has been changed successfully. Please sign in again.'
+        })
+        return true
+      },
+      checkCurrentPassword: (userId, current) => current === (ref.current.users.find((u) => u.id === userId).password || seed.DEMO_PASSWORD),
+      usernameTaken: (userId, name) => ref.current.users.some((u) => u.id !== userId && usernameOf(u).toLowerCase() === name.trim().toLowerCase()),
+      updateProfile: (userId, { fullName, username, avatar }) => mutate((d) => {
+        const u = d.users.find((x) => x.id === userId)
+        Object.assign(u, splitName(fullName), { username: username.trim() })
+        if (avatar !== undefined) u.avatar = avatar
+      }),
+      addContact: (userId, kind, value) => mutate((d) => {
+        const list = d.contacts[userId] || (d.contacts[userId] = [])
+        list.push({ id: nextId(list), kind, value, addedAt: todayISO() })
+      }),
+      deleteContact: (userId, contactId) => mutate((d) => { d.contacts[userId] = (d.contacts[userId] || []).filter((c) => c.id !== contactId) }),
     }
   }, [mutate])
 
@@ -241,7 +301,8 @@ export function AppProvider({ children }) {
     const slotById = (id) => db.slots.find((s) => s.id === id)
     const counselor = db.users.find((u) => u.role === 'counselor' && u.status === 'active') || db.users.find((u) => u.role === 'counselor')
     const chatLog = (id) => db.botLog[id] || defaultLog(db.users, id)
-    return { db, user, byId, slotById, counselor, chatLog, nameOf: (id) => fullName(byId(id)), ...actions }
+    const contactsOf = (id) => (db.contacts && db.contacts[id]) || []
+    return { db, user, byId, slotById, counselor, chatLog, contactsOf, nameOf: (id) => fullName(byId(id)), ...actions }
   }, [db, actions])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

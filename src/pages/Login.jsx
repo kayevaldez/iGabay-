@@ -1,17 +1,16 @@
-import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../state'
 import { DEMO_PASSWORD, users } from '../data/mock'
 import { HOME } from '../roles'
-import { Field, Notice } from '../components/ui'
-import { validEmail } from '../utils'
+import { Field, Notice, PasswordInput } from '../components/ui'
 
 const TABS = [['student', 'Student'], ['counselor', 'Counselor'], ['associate', 'Associate'], ['kaabag', 'Kaabag']]
 // the sample account that each role button fills in (Figma P01)
 const SAMPLE = { student: users[0].email, counselor: users[4].email, associate: users[5].email, kaabag: users[6].email }
 
 export default function Login() {
-  const { user, login, resetDemo } = useApp()
+  const { user, login, resetDemo, db, clearFlash } = useApp()
   const go = useNavigate()
   const [role, setRole] = useState('student')
   const [email, setEmail] = useState(SAMPLE.student)
@@ -19,6 +18,9 @@ export default function Login() {
   const [errors, setErrors] = useState({})
   const [failed, setFailed] = useState(null)
   const [busy, setBusy] = useState(false)
+  // message left by sign up, forgot password or change password
+  const [flash] = useState(db.flash)
+  useEffect(() => { if (db.flash) clearFlash() }, [db.flash, clearFlash])
 
   if (user) return <Navigate to={HOME[user.role]} replace />
 
@@ -26,8 +28,7 @@ export default function Login() {
   const submit = (e) => {
     e.preventDefault()
     const next = {}
-    if (!email.trim()) next.email = 'Enter your email address.'
-    else if (!validEmail(email.trim())) next.email = 'Enter a valid email address.'
+    if (!email.trim()) next.email = 'Enter your email address or username.'
     if (!password) next.password = 'Enter your password.'
     setErrors(next); setFailed(null)
     if (Object.keys(next).length) return
@@ -61,14 +62,17 @@ export default function Login() {
         <div className="tabs" role="group" aria-label="Role">
           {TABS.map(([key, label]) => <button key={key} type="button" className={`tab${role === key ? ' on' : ''}`} aria-pressed={role === key} onClick={() => pick(key)}>{label}</button>)}
         </div>
-        <Field id="email" label="Email address" error={errors.email}>
-          <input id="email" className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+        {flash && <Notice kind="ok">{flash}</Notice>}
+        <Field id="email" label="Email or username" error={errors.email}>
+          <input id="email" className="input" type="text" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field id="password" label="Password" error={errors.password}>
-          <input id="password" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordInput id="password" autoComplete="current-password" value={password} onChange={setPassword} invalid={Boolean(errors.password)} />
         </Field>
         {failed && <Notice title={failed.error}>{failed.detail || 'Check your details and try again.'}</Notice>}
+        <div className="row spread"><span /><Link className="link" to="/forgot">Forgot Password?</Link></div>
         <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        {role === 'student' && <p className="help">New student? <Link className="link" to="/signup">Create account</Link></p>}
         <p className="help">Need help signing in? Contact the guidance office.</p>
         <Notice title="Not suitable for emergencies">Contact the guidance office or emergency services directly for urgent help.</Notice>
         <button type="button" className="link" style={{ alignSelf: 'flex-start' }} onClick={() => { resetDemo(); pick(role) }}>Reset sample data</button>

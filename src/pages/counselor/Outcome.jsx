@@ -3,9 +3,9 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useApp } from '../../state'
 import Shell from '../../components/Shell'
 import { Field, Modal, Notice } from '../../components/ui'
+import { QUESTIONS, answerText } from '../../data/wellbeing'
 import { addDays, fmtShort, fmtStamp, fullName } from '../../utils'
 
-const QUESTION_LABEL = ['[Assessment question 1]', '[Assessment question 2]', '[Assessment question 3]']
 const CONCERNS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
 const noYear = (s) => fmtShort(s).replace(/, \d{4}$/, '')
 
@@ -89,7 +89,7 @@ export default function Outcome() {
         <Modal size="small" title="Well-being assessment answers" subtitle={`${fullName(student)} · submitted with the ${fmtShort(slot.date)} booking. Not a clinical diagnosis.`} onClose={() => setShowAnswers(false)}
           footer={<button className="btn" onClick={() => setShowAnswers(false)}>Close</button>}>
           <dl className="kv" style={{ gridTemplateColumns: '1fr' }}>
-            {QUESTION_LABEL.map((q, i) => <div key={q}><dt style={{ fontSize: '.68rem' }}>{q}</dt><dd>{assess.scores[i]} of 5</dd></div>)}
+            {QUESTIONS.map((q, i) => <div key={q}><dt style={{ fontSize: '.68rem' }}>{q}</dt><dd>{answerText(assess.scores[i])}</dd></div>)}
             <div><dt style={{ fontSize: '.68rem' }}>Main concern</dt><dd>{CONCERNS[assess.concern]}</dd></div>
           </dl>
         </Modal>

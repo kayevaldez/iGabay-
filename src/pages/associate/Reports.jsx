@@ -9,13 +9,14 @@ import { useLoading } from '../../useLoading'
 const CONCERN_LABELS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
 
 // Reports and analytics (Figma A06, A07, A13). The numbers are sample data from the design.
-export default function Reports() {
+export default function Reports({ role = 'associate' }) {
+  const base = role === 'associate' ? '/associate/reports' : '/counselor/analytics'
   const [tab, setTab] = useState('weekly')
   const loading = useLoading(300)
   const d = PERIODS[tab]
   const fPct = Math.round((d.female / d.booked) * 100)
   return (
-    <Shell role="associate">
+    <Shell role={role}>
       <div className="page" style={{ maxWidth: 1100 }}>
         <div className="head">
           <div><p className="eyebrow">Reports & analytics</p><h1>Guidance office analytics</h1><p className="lead">{d.title}</p></div>
@@ -39,8 +40,8 @@ export default function Reports() {
             <div className="charts even">
               <section className="card"><h2>Concerns</h2><small>From the concern chosen in the well-being assessment</small><Rows rows={withPct(d.concerns, CONCERN_LABELS)} /></section>
               <section className="card">
-                <div className="card-head"><h2>Well-being scale</h2><Link className="link" to="/associate/reports/wellbeing">View well-being analytics →</Link></div>
-                <div className="big">{d.average.toFixed(1)} <small style={{ fontSize: '.75rem', fontWeight: 400 }}>average score out of 5</small></div>
+                <div className="card-head"><h2>Well-being scale</h2><Link className="link" to={`${base}/wellbeing`}>View well-being analytics →</Link></div>
+                <div className="big">{d.average.toFixed(1)} <small style={{ fontSize: '.75rem', fontWeight: 400 }}>average score (0 to 5)</small></div>
                 <Rows rows={withPct(d.scale, SCALE_LABELS)} /><small>Not a clinical diagnosis.</small>
               </section>
             </div>

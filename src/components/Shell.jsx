@@ -6,9 +6,9 @@ import Icon from './Icon'
 
 // [link, label, icon, other paths where the link stays selected]
 const NAV = {
-  student: [['/student', 'Home', 'home', []], ['/student/chat', 'Chat', 'chat', []], ['/student/appointments', 'My appointments', 'calendar', ['/student/appointments']]],
+  student: [['/student', 'Home', 'home', []], ['/student/chat', 'Chat', 'chat', []], ['/student/appointments', 'My appointments', 'calendar', ['/student/appointments']], ['/student/profile', 'Profile settings', 'user', ['/student/profile']]],
   kaabag: [['/kaabag', 'Peer talks', 'chat', []]],
-  counselor: [['/counselor', 'My appointments', 'calendar', ['/counselor/']]],
+  counselor: [['/counselor', 'My appointments', 'calendar', ['/counselor/appointments']], ['/counselor/followups', 'Follow-ups', 'clock', ['/counselor/followups']], ['/counselor/analytics', 'Analytics', 'chart', ['/counselor/analytics']]],
   associate: [
     ['/associate', 'Appointments & requests', 'list', ['/associate/appointments']], ['/associate/accounts', 'Accounts', 'users', []],
     ['/associate/availability', 'Counselor availability', 'clock', []], ['/associate/followups', 'Follow-up contact', 'phone', []], ['/associate/reports', 'Reports', 'chart', []],
