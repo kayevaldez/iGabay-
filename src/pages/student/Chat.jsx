@@ -5,44 +5,43 @@ import Shell from '../../components/Shell'
 import Icon from '../../components/Icon'
 import SlotPicker from '../../components/SlotPicker'
 import { Modal } from '../../components/ui'
+import { OPTIONS, QUESTIONS } from '../../data/wellbeing'
 import { fmtDay, fmtDayStamp, fmtTime, fullName } from '../../utils'
 
-const QUESTIONS = ['[Assessment question 1 — from the OGCCS form]', '[Assessment question 2 — from the OGCCS form]', '[Assessment question 3 — from the OGCCS form]']
 const CONCERNS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
 const EMERGENCY = <><b>Not suitable for emergencies</b> — Contact the guidance office or emergency services directly for urgent help.</>
 
-// Well-being scale: one 1 to 5 question (Figma S13)
+// One well-being question with six answers, 5 (all of the time) to 0 (at no time)
 function Scale({ label, value, onChange, name }) {
   return (
     <div className="q">
       <div className="q-label">{label}</div>
-      <div className="scale" role="radiogroup" aria-label={label}>
-        {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={value === n} name={name} className={value === n ? 'on' : ''} onClick={() => onChange(n)}>{n}</button>)}
+      <div className="scale6" role="radiogroup" aria-label={label}>
+        {OPTIONS.map((o) => <button key={o.n} type="button" role="radio" aria-checked={value === o.n} name={name} className={value === o.n ? 'on' : ''} onClick={() => onChange(o.n)}>{o.n}<small>{o.label}</small></button>)}
       </div>
-      <div className="ends"><span>[Lowest label]</span><span>[Highest label]</span></div>
     </div>
   )
 }
 
 // Figma S04
 function AssessmentModal({ onClose, onSubmit }) {
-  const [scores, setScores] = useState([0, 0, 0])
+  const [scores, setScores] = useState(QUESTIONS.map(() => null))
   const [concern, setConcern] = useState(null)
   const [error, setError] = useState(false)
-  const answered = scores.filter(Boolean).length
+  const answered = scores.filter((v) => v !== null).length
   const submit = () => {
-    if (answered < 3 || concern === null) { setError(true); return }
+    if (answered < QUESTIONS.length || concern === null) { setError(true); return }
     onSubmit(scores, concern)
   }
   return (
-    <Modal size="wide" title="Well-being assessment" subtitle={`Step ${Math.min(answered + 1, 3)} of 3 · This is not a clinical diagnosis.`} onClose={onClose}
+    <Modal size="wide" title="Well-being assessment" subtitle={`Step ${Math.min(answered + 1, QUESTIONS.length)} of ${QUESTIONS.length} · This is not a clinical diagnosis.`} onClose={onClose}
       footer={<button className="btn" onClick={submit}>Submit assessment</button>}>
-      <div className="progress" aria-hidden="true"><i style={{ width: `${Math.max(1, answered) * 33.4}%` }} /></div>
+      <div className="progress" aria-hidden="true"><i style={{ width: `${Math.max(1, answered) * (100 / QUESTIONS.length)}%` }} /></div>
       <div style={{ marginTop: 16 }}>
         {QUESTIONS.map((q, i) => <Scale key={q} label={q} name={`q${i}`} value={scores[i]} onChange={(n) => setScores(scores.map((x, j) => (j === i ? n : x)))} />)}
         <div className="q-label">What is your main concern?</div>
         <div className="concerns">{CONCERNS.map((c, i) => <button key={c} type="button" className={concern === i ? 'on' : ''} aria-pressed={concern === i} onClick={() => setConcern(i)}>{c}</button>)}</div>
-        {error && <p className="err" role="alert" style={{ color: 'var(--amber-head)', fontSize: '.75rem' }}>Please answer all three questions and choose your main concern.</p>}
+        {error && <p className="err" role="alert" style={{ color: 'var(--amber-head)', fontSize: '.75rem' }}>Please answer all five questions and choose your main concern.</p>}
       </div>
     </Modal>
   )
@@ -65,7 +64,7 @@ export default function Chat() {
   const slot = draft.slotId ? slotById(draft.slotId) : null
   const oldSlot = rebook ? slotById(rebook.slotId) : null
 
-  const talkCount = talk ? talk.messages.length : 0
+  const talkCount = db.peerTalks.filter((t) => t.studentId === user.id).reduce((n, t) => n + t.messages.length, 0)
   useEffect(() => { if (endRef.current) endRef.current.scrollTop = endRef.current.scrollHeight }, [log.length, talkCount, view])
 
   const press = (key) => (key === 'book' ? chooseBook(user.id) : choosePeer(user.id))
@@ -121,15 +120,16 @@ export default function Chat() {
     else if (it.kind === 'me') items.push(<div className="m me" key={`m${it.id}`}><div className="col"><div className="bub me">{it.text}</div>{it.seen && <span className="seen">Seen</span>}</div></div>)
     else if (it.kind === 'buttons') items.push(bot(`o${it.id}`, <div className="opts">{it.options.map((k) => <button key={k} className="opt" disabled={it.used} onClick={() => press(k)}>{BUTTON_TEXT[k]}</button>)}</div>, first))
     else if (it.kind === 'card') items.push(bot(`c${it.id}`, card(it), first))
-  })
-  const talkItems = []
-  db.peerTalks.filter((t) => t.studentId === user.id).forEach((t) => {
-    t.messages.forEach((m) => {
-      const key = `t${t.id}-${m.id}`
-      if (m.from === 'system') talkItems.push(<div className="sys" key={key}>{m.student}</div>)
-      else if (m.from === 'kaabag') talkItems.push(<div className="m" key={key}><span className="avatar sm brown" aria-hidden="true">K</span><div className="col"><span className="who">Kaabag</span><div className="bub kaabag">{m.text}</div></div></div>)
-      else talkItems.push(<div className="m me" key={key}><div className="col"><div className="bub me">{m.text}</div></div></div>)
-    })
+    else if (it.kind === 'talk') {
+      // the peer talk is part of the same thread: Kaabag messages use the K icon
+      const t = db.peerTalks.find((x) => x.id === it.talkId)
+      if (t) t.messages.forEach((m) => {
+        const key = `t${t.id}-${m.id}`
+        if (m.from === 'system') items.push(<div className="sys" key={key}>{m.student}</div>)
+        else if (m.from === 'kaabag') items.push(<div className="m" key={key}><span className="avatar sm brown" aria-hidden="true">K</span><div className="col"><span className="who">Kaabag</span><div className="bub kaabag">{m.text}</div></div></div>)
+        else items.push(<div className="m me" key={key}><div className="col"><div className="bub me">{m.text}</div></div></div>)
+      })
+    }
   })
   if (resume) items.push(bot('resume', <div className="opts"><button className="opt" onClick={() => setStep(resume)}>Continue</button></div>))
 
@@ -164,7 +164,7 @@ export default function Chat() {
             <div><b>{view === 'kaabag' ? 'Kaabag · Peer talk' : 'iGabay Guide'}</b><small className="muted">{view === 'kaabag' ? 'Student Peer Facilitator' : 'Chatbot · choose with the buttons'}</small></div>
           </div>
           <div className="emerg">{EMERGENCY}</div>
-          <div className="msgs" ref={endRef} aria-live="polite">{view === 'kaabag' ? talkItems : items}</div>
+          <div className="msgs" ref={endRef} aria-live="polite">{items}</div>
           {asked && view === 'kaabag' && (
             <div className="quick"><button className="opt" onClick={() => send('Yes')}>Yes</button><button className="opt" onClick={() => send('No')}>No</button></div>
           )}

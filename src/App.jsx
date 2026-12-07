@@ -4,6 +4,11 @@ import { AppProvider, useApp } from './state'
 import { HOME } from './roles'
 import Protected from './components/Protected'
 import Login from './pages/Login'
+import SignUp from './pages/SignUp'
+import Forgot from './pages/Forgot'
+import Profile from './pages/student/Profile'
+import CounselorFollowUps from './pages/counselor/FollowUps'
+import FollowUpRecord from './pages/counselor/FollowUpRecord'
 import EmailView from './pages/EmailView'
 import StudentHome from './pages/student/Home'
 import Chat from './pages/student/Chat'
@@ -47,10 +52,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/forgot" element={<Forgot />} />
           <Route path="/email/:id" element={<P role={['student', 'associate']}><EmailView /></P>} />
 
           <Route path="/student" element={<P role="student"><StudentHome /></P>} />
           <Route path="/student/chat" element={<P role="student"><Chat /></P>} />
+          <Route path="/student/profile" element={<P role="student"><Profile /></P>} />
+          <Route path="/student/profile/login" element={<P role="student"><Profile tab="login" /></P>} />
           <Route path="/student/appointments" element={<P role="student"><StudentAppointments /></P>} />
           <Route path="/student/appointments/cancelled/:id" element={<P role="student"><StudentAppointments /></P>} />
 
@@ -58,6 +67,10 @@ export default function App() {
 
           <Route path="/counselor" element={<P role="counselor"><CounselorAppointments /></P>} />
           <Route path="/counselor/appointments/:id" element={<P role="counselor"><Outcome /></P>} />
+          <Route path="/counselor/followups" element={<P role="counselor"><CounselorFollowUps /></P>} />
+          <Route path="/counselor/followups/:id" element={<P role="counselor"><FollowUpRecord /></P>} />
+          <Route path="/counselor/analytics" element={<P role="counselor"><Reports role="counselor" /></P>} />
+          <Route path="/counselor/analytics/wellbeing" element={<P role="counselor"><WellbeingAnalytics role="counselor" /></P>} />
 
           <Route path="/associate" element={<P role="associate"><AssociateAppointments /></P>} />
           <Route path="/associate/appointments/:id" element={<P role="associate"><AppointmentDetails /></P>} />

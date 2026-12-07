@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import { STATUS_LABEL } from '../roles'
+import { PASSWORD_RULES } from '../utils'
 
 export function Notice({ kind = 'warn', title, children }) {
   return (
@@ -67,6 +68,56 @@ export function Modal({ title, subtitle, onClose, children, footer, size = '' })
         <div className="modal-body">{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}
       </div>
+    </div>
+  )
+}
+
+// Short message at the top right. It closes by itself after a few seconds.
+export function Toast({ children, onDone }) {
+  useEffect(() => { const t = setTimeout(onDone, 3500); return () => clearTimeout(t) }, [onDone])
+  return <div className="toast" role="status"><Icon name="check" size={16} />{children}</div>
+}
+
+// Password box with a show/hide button
+export function PasswordInput({ id, value, onChange, autoComplete, invalid }) {
+  const [show, setShow] = useState(false)
+  return (
+    <div className={`pw${invalid ? ' bad' : ''}`}>
+      <input id={id} className="input" type={show ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={(e) => onChange(e.target.value)} />
+      <button type="button" className="eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(!show)}><Icon name="eye" size={16} /></button>
+    </div>
+  )
+}
+
+// The password rules with a check mark. Rules that fail turn amber once "showFail" is true.
+export function PasswordRules({ value, showFail }) {
+  return (
+    <ul className="rules" aria-label="Password rules">
+      {PASSWORD_RULES.map(([label, test]) => {
+        const ok = test(value)
+        return <li key={label} className={ok ? 'ok' : showFail ? 'fail' : ''}>{ok ? '✓ ' : ''}{label}</li>
+      })}
+    </ul>
+  )
+}
+
+// Six boxes for a verification code. Typing moves to the next box; pasting fills all of them.
+export function CodeInput({ value, onChange, invalid }) {
+  const refs = useRef([])
+  const digits = Array.from({ length: 6 }, (_, i) => value[i] || '')
+  const set = (i, ch) => {
+    const next = digits.slice(); next[i] = ch
+    onChange(next.join(''))
+    if (ch && i < 5) refs.current[i + 1].focus()
+  }
+  return (
+    <div className={`code${invalid ? ' bad' : ''}`} role="group" aria-label="Verification code">
+      {digits.map((d, i) => (
+        <input key={i} ref={(el) => { refs.current[i] = el }} inputMode="numeric" maxLength={1} aria-label={`Digit ${i + 1}`} value={d}
+          onChange={(e) => set(i, e.target.value.replace(/\D/g, '').slice(-1))}
+          onKeyDown={(e) => { if (e.key === 'Backspace' && !d && i > 0) refs.current[i - 1].focus() }}
+          onPaste={(e) => { const t = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); if (t) { e.preventDefault(); onChange(t); refs.current[Math.min(t.length, 5)].focus() } }} />
+      ))}
     </div>
   )
 }

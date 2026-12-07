@@ -11,7 +11,7 @@ export default function Protected({ role, children }) {
   if (!allowed) {
     return (
       <main className="center-page">
-        <Notice title="This page is not for your role">You are signed in as {ROLE_LABEL[user.role]}. You can open only the pages of your role.</Notice>
+        <Notice title="Access denied">You are signed in as {ROLE_LABEL[user.role]}. This page is not for your role. You can open only the pages of your role.</Notice>
         <div className="row"><Link className="btn" to={HOME[user.role]}>Go to my page</Link><button className="btn btn-outline" onClick={logout}>Sign out</button></div>
       </main>
     )

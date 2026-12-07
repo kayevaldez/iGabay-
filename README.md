@@ -43,13 +43,13 @@ Workflow: feature branch → pull request → green CI check and Vercel preview 
 
 ## Sample accounts
 
-Password for all: `igabay123`. On the login page, each role button fills in its sample account.
+Password for all: `igabay123`. On the login page, each role button fills in its sample account. You can sign in with the email or the username (the part before the @). Sample code for all verification screens: `481072`.
 
 | Role | Email |
 |---|---|
 | Student | alexa.jabien@msunaawan.edu.ph (also student.c@msunaawan.edu.ph with no appointments, student.d@msunaawan.edu.ph deactivated) |
 | Kaabag | kaabag@msunaawan.edu.ph |
-| Guidance Counselor | miko.omondang@msunaawan.edu.ph |
+| Guidance Counselor | kaye.valdez@msunaawan.edu.ph |
 | Guidance Associate | sam.dadole@msunaawan.edu.ph |
 
 The sample data is in `src/data/mock.js` (report numbers are in `src/data/analytics.js`). The login page has a "Reset sample data" link. A new account made by the Guidance Associate can sign in with its temporary password; it is kept only in the browser session.
@@ -58,13 +58,13 @@ The sample data is in `src/data/mock.js` (report numbers are in `src/data/analyt
 
 | Role | Screens |
 |---|---|
-| Everyone | Login and login error |
-| Student | Home, Chat (assessment, appointment form, select date, review, booked), My appointments (empty, cancel confirm, cancelled, counselor unavailable, rebook, review replacement, rescheduled) |
+| Everyone | Login and login error, Sign up (with error screens and Account created), Forgot password (choose contact, enter code, new password, back to sign in) |
+| Student | Home, Chat (assessment, appointment form, select date, review, booked), My appointments (empty, cancel confirm, cancelled, counselor unavailable, rebook, review replacement, rescheduled), Profile settings (Manage Account, edit profile, Login and Recovery: add or delete Gmail and mobile number with code, change password with code) |
 | Kaabag | Peer talks (empty, chat with a student, conversation ended, reconnect to the chatbot) |
-| Guidance Counselor | My appointments, Record outcome (assessment answers, follow-up date check), Outcome saved |
+| Guidance Counselor | My appointments, Record outcome (assessment answers, follow-up date check), Outcome saved, Follow-ups (list and calendar, filters), Follow-up record (change schedule, well-being answers, history, record progress), Analytics (weekly, monthly, yearly, well-being), access denied page |
 | Guidance Associate | Appointments and requests, Appointment details, Send absence email, Email sent, sample email, Accounts (create, deactivate, saved), Counselor availability (add time slot), Follow-up contact, Reports (weekly, monthly, yearly), Well-being scale analytics |
 
-The well-being assessment questions, labels and concerns are placeholders, because the SRS says the approved questions are still pending.
+The well-being assessment has five questions with six answers (5 All of the time to 0 At no time). The list of concerns is still a placeholder, because it was not provided.
 
 ## Folder guide
 
