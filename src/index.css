@@ -262,3 +262,5 @@ td .link { margin-right: 10px; }
 .scale6 button small { font-size: .6rem; font-weight: 500; color: inherit; text-align: center; line-height: 1.15; } .scale6 button:hover { background: var(--green-tint); } .scale6 button.on { background: var(--green); color: #fff; }
 .hrow { grid-template-columns: 150px 1fr 62px; }
 @media (max-width: 900px) { .settings, .form2, .stat4 { grid-template-columns: 1fr; } .scale6 { grid-template-columns: repeat(3, 1fr); } .cal-list { grid-template-columns: 1fr; } }
+
+.others { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .75rem; } .others input { flex: 1; border: 0; border-bottom: 1px solid var(--text); padding: 4px 2px; font-size: .72rem; background: none; outline: none; } .others input:focus-visible { border-bottom-width: 2px; }

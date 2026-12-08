@@ -5,8 +5,9 @@ import { Chips, Loading } from '../../components/ui'
 import { PairBars, Rows } from '../../components/Charts'
 import { PERIODS, SCALE_LABELS, TABS, YEAR_LEVELS, withPct } from '../../data/analytics'
 import { useLoading } from '../../useLoading'
+import { CONCERNS } from '../../data/wellbeing'
 
-const CONCERN_LABELS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
+const CONCERN_LABELS = CONCERNS
 
 // Reports and analytics (Figma A06, A07, A13). The numbers are sample data from the design.
 export default function Reports({ role = 'associate' }) {

@@ -109,8 +109,8 @@ export function AppProvider({ children }) {
         })
         push(d, studentId, { kind: 'talk', talkId: id })
       }),
-      submitAssessment: (studentId, scores, concern) => mutate((d) => {
-        d.assessments[studentId] = { scores, concern, submittedAt: todayISO() }
+      submitAssessment: (studentId, scores, concern, other = '') => mutate((d) => {
+        d.assessments[studentId] = { scores, concern, other, submittedAt: todayISO() }
         push(d, studentId, { kind: 'me', text: 'Assessment submitted', seen: true },
           { kind: 'bot', text: 'Thank you. Here is your appointment form with your details.' }, { kind: 'card', card: 'form' })
         d.draft.step = null

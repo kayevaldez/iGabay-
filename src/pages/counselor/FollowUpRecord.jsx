@@ -3,10 +3,9 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useApp } from '../../state'
 import Shell from '../../components/Shell'
 import { Field, Modal, Notice } from '../../components/ui'
-import { QUESTIONS, answerText } from '../../data/wellbeing'
+import { QUESTIONS, answerText, concernText } from '../../data/wellbeing'
 import { fmtShort, fmtStamp, followUpState, fullName, todayISO } from '../../utils'
 
-const CONCERNS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
 
 // Follow-up record: change the schedule, see the answers, read the history, record progress
 export default function FollowUpRecord() {
@@ -90,7 +89,7 @@ export default function FollowUpRecord() {
         <Modal size="small" title="Well-being assessment answers" subtitle={`${fullName(student)} · not a clinical diagnosis`} onClose={() => setAnswers(false)} footer={<button className="btn" onClick={() => setAnswers(false)}>Close</button>}>
           <dl className="kv" style={{ gridTemplateColumns: '1fr' }}>
             {QUESTIONS.map((q, i) => <div key={q}><dt style={{ fontSize: '.68rem' }}>{q}</dt><dd>{answerText(assess.scores[i])}</dd></div>)}
-            <div><dt style={{ fontSize: '.68rem' }}>Main concern</dt><dd>{CONCERNS[assess.concern]}</dd></div>
+            <div><dt style={{ fontSize: '.68rem' }}>Main concern</dt><dd>{concernText(assess)}</dd></div>
           </dl>
         </Modal>
       )}
