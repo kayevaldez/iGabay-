@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApp } from '../state'
-import { Field, Notice, PasswordInput, PasswordRules } from '../components/ui'
+import { Field, Modal, Notice, PasswordInput, PasswordRules } from '../components/ui'
 import { passwordOk, universityEmail } from '../utils'
 
 const YEARS = ['1st year', '2nd year', '3rd year', '4th year']
@@ -15,6 +15,8 @@ export default function SignUp() {
   const [errors, setErrors] = useState({})
   const [banner, setBanner] = useState(null)
   const [used, setUsed] = useState(false)
+  const [agree, setAgree] = useState(false)
+  const [showNotice, setShowNotice] = useState(false)
   const [done, setDone] = useState(false)
   const set = (k) => (v) => setF({ ...f, [k]: v })
   const input = (k) => (e) => set(k)(e.target.value)
@@ -32,6 +34,7 @@ export default function SignUp() {
     if (f.contact.trim() && !/^09\d{9}$/.test(f.contact.trim())) next.contact = 'Enter 11 digits that start with 09 (example: 09171234567).'
     if (f.password && !passwordOk(f.password)) next.password = 'Your password does not meet all the rules.'
     if (f.password && f.confirm && f.password !== f.confirm) next.confirm = 'Passwords do not match.'
+    if (!agree) next.agree = 'Please agree to the Data Privacy Notice to create an account.'
     setErrors(next); setUsed(false)
     if (missing.length) setBanner({ title: 'Please complete the required fields', text: missing.join(', ') + '.' })
     else if (next.email && !universityEmail(f.email)) setBanner({ title: 'Only @msunaawan.edu.ph emails can sign up', text: 'Use your university email address.' })
@@ -72,8 +75,29 @@ export default function SignUp() {
           <Field id="confirm" label="Confirm password" error={errors.confirm}><PasswordInput id="confirm" autoComplete="new-password" value={f.confirm} onChange={set('confirm')} invalid={Boolean(errors.confirm)} /></Field>
         </div>
         <PasswordRules value={f.password} showFail={Boolean(errors.password)} />
+        <div className="field">
+          <label className="agree">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>I have read and agree to the <button type="button" className="link" onClick={() => setShowNotice(true)}>Data Privacy Notice</button>.</span>
+          </label>
+          {errors.agree && <small className="err" role="alert">{errors.agree}</small>}
+        </div>
         <div className="row"><Link className="btn btn-outline" to="/login">Back to sign in</Link><button className="btn" type="submit">Create account</button></div>
       </form>
+      {showNotice && (
+        <Modal
+          size="small"
+          title="Data Privacy Notice"
+          subtitle="Sample text for the demo"
+          onClose={() => setShowNotice(false)}
+          footer={<><button type="button" className="btn btn-outline" onClick={() => setShowNotice(false)}>Close</button><button type="button" className="btn" onClick={() => { setAgree(true); setShowNotice(false) }}>I agree</button></>}
+        >
+          <p style={{ marginTop: 0 }}>iGabay uses your name, university email, course, sex, year level and contact number to create your account and to book counseling appointments.</p>
+          <p>Your information is used only by the Office of Guidance, Counseling and Career Services (OGCCS) for guidance services.</p>
+          <p>In this demo, your information stays in your browser session. It is not sent to a server.</p>
+          <p className="help">This is sample text. The official Data Privacy Notice will replace it.</p>
+        </Modal>
+      )}
     </div>
   )
 }

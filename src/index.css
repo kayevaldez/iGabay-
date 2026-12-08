@@ -265,3 +265,5 @@ td .link { margin-right: 10px; }
 @media (max-width: 900px) { .settings, .form2, .stat4 { grid-template-columns: 1fr; } .scale6 { grid-template-columns: repeat(3, 1fr); } .cal-list { grid-template-columns: 1fr; } }
 
 .others { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .75rem; } .others input { flex: 1; border: 0; border-bottom: 1px solid var(--text); padding: 4px 2px; font-size: .72rem; background: none; outline: none; } .others input:focus-visible { border-bottom-width: 2px; }
+
+.agree { display: flex; align-items: flex-start; gap: 8px; font-size: .78rem; cursor: pointer; } .agree input { margin-top: 2px; }
