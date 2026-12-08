@@ -195,13 +195,6 @@ export function AppProvider({ children }) {
         a.status = 'counselor absent'; a.cancelReason = reason
         return mail(d, a.studentId, a.id, 'counselor absence', 'Your counselor is unavailable', message, reason)
       }),
-      updateAppointmentStatus: (appointmentId, status, note) => mutate((d) => {
-        const a = d.appointments.find((x) => x.id === appointmentId)
-        const s = slotOf(d, a.slotId)
-        if (status === 'cancelled' && s && s.status === 'booked') s.status = 'open'
-        a.status = status
-        if (note) a.note = note
-      }),
       createUser: (u, profile) => mutate((d) => {
         const id = nextId(d.users)
         d.users.push({ id, status: 'active', createdAt: todayISO(), ...u })

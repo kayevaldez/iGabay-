@@ -62,7 +62,7 @@ The sample data is in `src/data/mock.js` (report numbers are in `src/data/analyt
 | Student | Home, Chat (assessment, appointment form, select date, review, booked), My appointments (empty, cancel confirm, cancelled, counselor unavailable, rebook, review replacement, rescheduled), Profile settings (Manage Account, edit profile, Login and Recovery: add or delete Gmail and mobile number with code, change password with code) |
 | Kaabag | Peer talks (empty, chat with a student, conversation ended, reconnect to the chatbot) |
 | Guidance Counselor | My appointments, Record outcome (assessment answers, follow-up date check), Outcome saved, Follow-ups (list and calendar, filters), Follow-up record (change schedule, well-being answers, history, record progress), Analytics (weekly, monthly, yearly, well-being), access denied page |
-| Guidance Associate | Appointments and requests, Appointment details, Send absence email, Email sent, sample email, Accounts (create, deactivate, saved), Counselor availability (add time slot), Follow-up contact, Reports (weekly, monthly, yearly), Well-being scale analytics |
+| Guidance Associate | Appointments and requests, Appointment details (read-only counselor outcome), Send absence email, Email sent, sample email, Accounts (create, deactivate, saved), Counselor availability (add time slot), Follow-up contact, Reports (weekly, monthly, yearly), Well-being scale analytics |
 
 The well-being assessment has five questions with six answers (5 All of the time to 0 At no time). The list of concerns is still a placeholder, because it was not provided.
 
