@@ -113,7 +113,7 @@ export function AppProvider({ children }) {
         d.assessments[studentId] = { scores, concern, other, submittedAt: todayISO() }
         push(d, studentId, { kind: 'me', text: 'Assessment submitted', seen: true },
           { kind: 'bot', text: 'Thank you. Here is your appointment form with your details.' }, { kind: 'card', card: 'form' })
-        d.draft.step = null
+        d.draft.step = 'date'
       }),
       setStep: (step) => mutate((d) => { d.draft.step = step }),
       chooseSlot(slotId) {
