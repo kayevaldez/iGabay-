@@ -41,7 +41,6 @@ export default function Appointments() {
             <p className="eyebrow">My appointments</p>
             <h1>{cancelled ? 'Appointment cancelled' : 'Your counseling appointments'}</h1>
           </div>
-          {!cancelled && mine.length > 0 && <button className="btn" onClick={newBooking}>+ New counseling booking</button>}
         </div>
         {loading ? <Loading label="Loading your appointments…" /> : cancelled ? (
           <>
