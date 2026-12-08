@@ -11,3 +11,7 @@ export const OPTIONS = [
   { n: 2, label: 'Less than half of the time' }, { n: 1, label: 'Some of the time' }, { n: 0, label: 'At no time' },
 ]
 export const answerText = (n) => `${n} · ${OPTIONS.find((o) => o.n === n).label}`
+
+// Main concerns from the Figma well-being screen, and the "Others" box where the student states another problem
+export const CONCERNS = ['Relationship and Family Concern', 'Academic Concern', 'Mental Health', 'Self-Esteem and Burnout', 'Habits']
+export const concernText = (a) => [a.concern !== null && a.concern !== undefined ? CONCERNS[a.concern] : '', a.other ? `Others: ${a.other}` : ''].filter(Boolean).join(' · ')

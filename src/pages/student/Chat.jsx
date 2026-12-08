@@ -5,10 +5,9 @@ import Shell from '../../components/Shell'
 import Icon from '../../components/Icon'
 import SlotPicker from '../../components/SlotPicker'
 import { Modal } from '../../components/ui'
-import { OPTIONS, QUESTIONS } from '../../data/wellbeing'
+import { CONCERNS, OPTIONS, QUESTIONS } from '../../data/wellbeing'
 import { fmtDay, fmtDayStamp, fmtTime, fullName } from '../../utils'
 
-const CONCERNS = ['[Concern 1]', '[Concern 2]', '[Concern 3]', '[Concern 4]', '[Concern 5]']
 const EMERGENCY = <><b>Not suitable for emergencies</b> — Contact the guidance office or emergency services directly for urgent help.</>
 
 // One well-being question with six answers, 5 (all of the time) to 0 (at no time)
@@ -27,11 +26,12 @@ function Scale({ label, value, onChange, name }) {
 function AssessmentModal({ onClose, onSubmit }) {
   const [scores, setScores] = useState(QUESTIONS.map(() => null))
   const [concern, setConcern] = useState(null)
+  const [other, setOther] = useState('')
   const [error, setError] = useState(false)
   const answered = scores.filter((v) => v !== null).length
   const submit = () => {
-    if (answered < QUESTIONS.length || concern === null) { setError(true); return }
-    onSubmit(scores, concern)
+    if (answered < QUESTIONS.length || (concern === null && !other.trim())) { setError(true); return }
+    onSubmit(scores, concern, other.trim())
   }
   return (
     <Modal size="wide" title="Well-being assessment" subtitle={`Step ${Math.min(answered + 1, QUESTIONS.length)} of ${QUESTIONS.length} · This is not a clinical diagnosis.`} onClose={onClose}
@@ -40,8 +40,9 @@ function AssessmentModal({ onClose, onSubmit }) {
       <div style={{ marginTop: 16 }}>
         {QUESTIONS.map((q, i) => <Scale key={q} label={q} name={`q${i}`} value={scores[i]} onChange={(n) => setScores(scores.map((x, j) => (j === i ? n : x)))} />)}
         <div className="q-label">What is your main concern?</div>
-        <div className="concerns">{CONCERNS.map((c, i) => <button key={c} type="button" className={concern === i ? 'on' : ''} aria-pressed={concern === i} onClick={() => setConcern(i)}>{c}</button>)}</div>
-        {error && <p className="err" role="alert" style={{ color: 'var(--amber-head)', fontSize: '.75rem' }}>Please answer all five questions and choose your main concern.</p>}
+        <div className="concerns">{CONCERNS.map((c, i) => <button key={c} type="button" className={concern === i ? 'on' : ''} aria-pressed={concern === i} onClick={() => setConcern(concern === i ? null : i)}>{c}</button>)}</div>
+        <label className="others"><b>Others:</b><input aria-label="Others: please state your problem" placeholder="Please state your problem." maxLength={200} value={other} onChange={(e) => setOther(e.target.value)} /></label>
+        {error && <p className="err" role="alert" style={{ color: 'var(--amber-head)', fontSize: '.75rem' }}>Please answer all five questions and choose your main concern, or write it in Others.</p>}
       </div>
     </Modal>
   )
@@ -175,7 +176,7 @@ export default function Chat() {
         </section>
       </div>
 
-      {draft.step === 'assessment' && <AssessmentModal onClose={() => setStep(null)} onSubmit={(s, c) => submitAssessment(user.id, s, c)} />}
+      {draft.step === 'assessment' && <AssessmentModal onClose={() => setStep(null)} onSubmit={(s, c, o) => submitAssessment(user.id, s, c, o)} />}
       {draft.step === 'date' && (
         <Modal size="wide" title={rebook ? 'Rebook — select a new date' : 'Select date'} onClose={() => { setSlotError(false); setStep(null) }}
           subtitle={rebook ? `No need to answer the assessment again. Counselor: ${fullName(counselor)}` : `Only the counselor's open dates and times can be chosen. Counselor: ${fullName(counselor)}`}
