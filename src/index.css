@@ -161,7 +161,7 @@ td .link { margin-right: 10px; }
 .scale button:hover { background: var(--green-tint); } .scale button.on { background: var(--green); color: #fff; }
 .scale button:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
 .ends { display: flex; justify-content: space-between; width: 276px; font-size: .75rem; color: var(--body); margin-top: 3px; }
-.q { margin-bottom: 14px; } .q-label { font-size: .75rem; margin-bottom: 6px; }
+.q { margin-bottom: 20px; } .q-label { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
 .progress { height: 5px; background: var(--track); border-radius: 99px; overflow: hidden; margin-top: 10px; } .progress i { display: block; height: 100%; background: var(--green); }
 .concerns { display: flex; flex-wrap: wrap; gap: 8px; }
 .concerns button { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .75rem; cursor: pointer; }
@@ -258,8 +258,9 @@ td .link { margin-right: 10px; }
 .cal-list a { display: block; margin-top: 4px; background: var(--green-tint); border-radius: 5px; padding: 2px 5px; color: var(--green-dark); text-decoration: none; font-weight: 600; }
 .timeline { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: .8rem; } .timeline li { border-left: 3px solid var(--green-tint); padding-left: 12px; } .timeline small { display: block; }
 .scale6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.scale6 button { border: 1.5px solid var(--green); background: #fff; color: var(--green); border-radius: 10px; padding: 7px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .95rem; font-weight: 700; }
-.scale6 button small { font-size: .6rem; font-weight: 500; color: inherit; text-align: center; line-height: 1.15; } .scale6 button:hover { background: var(--green-tint); } .scale6 button.on { background: var(--green); color: #fff; }
+.scale6 button { border: 1.5px solid #cfe0d4; background: #fff; color: var(--green-dark); border-radius: 8px; padding: 5px 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0; font-size: .85rem; font-weight: 700; line-height: 1.2; }
+.scale6 button small { font-size: .62rem; font-weight: 500; color: var(--body); text-align: center; line-height: 1.15; }
+.scale6 button:hover { background: var(--green-tint); border-color: var(--green); } .scale6 button.on { background: var(--green); border-color: var(--green); color: #fff; } .scale6 button.on small { color: #fff; }
 .hrow { grid-template-columns: 150px 1fr 62px; }
 @media (max-width: 900px) { .settings, .form2, .stat4 { grid-template-columns: 1fr; } .scale6 { grid-template-columns: repeat(3, 1fr); } .cal-list { grid-template-columns: 1fr; } }
 
