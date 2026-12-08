@@ -161,7 +161,7 @@ td .link { margin-right: 10px; }
 .scale button:hover { background: var(--green-tint); } .scale button.on { background: var(--green); color: #fff; }
 .scale button:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
 .ends { display: flex; justify-content: space-between; width: 276px; font-size: .75rem; color: var(--body); margin-top: 3px; }
-.q { margin-bottom: 14px; } .q-label { font-size: .75rem; margin-bottom: 6px; }
+.q { margin-bottom: 20px; } .q-label { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
 .progress { height: 5px; background: var(--track); border-radius: 99px; overflow: hidden; margin-top: 10px; } .progress i { display: block; height: 100%; background: var(--green); }
 .concerns { display: flex; flex-wrap: wrap; gap: 8px; }
 .concerns button { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .75rem; cursor: pointer; }
