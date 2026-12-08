@@ -150,14 +150,14 @@ export default function Chat() {
       <div className="chat">
         <aside className="chat-list" aria-label="Chats">
           <h2>Chats</h2>
-          <button className={`chat-item${view === 'bot' ? ' on' : ''}`} onClick={() => setPicked({ value: 'bot', ongoing: Boolean(ongoing) })}>
-            <span className="avatar">iG</span><span><b>iGabay Guide</b><small>Chatbot · button-based</small></span>
-          </button>
           {talk && (
             <button className={`chat-item${view === 'kaabag' ? ' on' : ''}`} onClick={() => setPicked({ value: 'kaabag', ongoing: Boolean(ongoing) })}>
               <span className="avatar brown">K</span><span><b>Kaabag · Peer talk</b><small>Student Peer Facilitator</small></span>
             </button>
           )}
+          <button className={`chat-item${view === 'bot' ? ' on' : ''}`} onClick={() => setPicked({ value: 'bot', ongoing: Boolean(ongoing) })}>
+            <span className="avatar">iG</span><span><b>iGabay Guide</b><small>Chatbot · button-based</small></span>
+          </button>
         </aside>
         <section className="chat-pane" aria-label="Conversation">
           <div className="chat-head">
