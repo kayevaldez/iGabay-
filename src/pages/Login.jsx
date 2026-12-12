@@ -71,8 +71,10 @@ export default function Login() {
         </Field>
         {failed && <Notice title={failed.error}>{failed.detail || 'Check your details and try again.'}</Notice>}
         <div className="row spread"><span /><Link className="link" to="/forgot">Forgot Password?</Link></div>
-        <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        {role === 'student' && <p className="help">New student? <Link className="link" to="/signup">Create account</Link></p>}
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          {role === 'student' && <Link className="btn" to="/signup">Create Account</Link>}
+        </div>
         <p className="help">Need help signing in? Contact the guidance office.</p>
         <Notice title="Not suitable for emergencies">Contact the guidance office or emergency services directly for urgent help.</Notice>
         <button type="button" className="link" style={{ alignSelf: 'flex-start' }} onClick={() => { resetDemo(); pick(role) }}>Reset sample data</button>
