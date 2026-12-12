@@ -35,7 +35,7 @@ function AssessmentModal({ onClose, onSubmit }) {
   }
   return (
     <Modal size="wide" title="Well-being scale" subtitle={`Step ${Math.min(answered + 1, QUESTIONS.length)} of ${QUESTIONS.length} · This is not a clinical diagnosis.`} onClose={onClose}
-      footer={<button className="btn" onClick={submit}>Submit assessment</button>}>
+      footer={<button className="btn" onClick={submit}>Submit answer</button>}>
       <div className="progress" aria-hidden="true"><i style={{ width: `${Math.max(1, answered) * (100 / QUESTIONS.length)}%` }} /></div>
       <div style={{ marginTop: 16 }}>
         {QUESTIONS.map((q, i) => <Scale key={q} label={q} name={`q${i}`} value={scores[i]} onChange={(n) => setScores(scores.map((x, j) => (j === i ? n : x)))} />)}
