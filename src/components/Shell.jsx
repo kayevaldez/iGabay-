@@ -33,7 +33,7 @@ export default function Shell({ role, bare, children }) {
         </nav>
         <div className="side-foot">
           <b>{fullName(user)}</b><span>{ROLE_TITLE[role]}</span>
-          <button className="signout" onClick={logout}><Icon name="out" size={16} />Sign out</button>
+          <button className="signout" onClick={logout}><Icon name="out" size={16} />Log out</button>
         </div>
       </aside>
       <main className={`main${bare ? ' bare' : ''}`}>{children}</main>

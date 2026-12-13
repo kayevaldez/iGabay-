@@ -32,7 +32,7 @@ class ErrorBoundary extends Component {
   static getDerivedStateFromError() { return { failed: true } }
   render() {
     if (!this.state.failed) return this.props.children
-    return <main className="center-page"><h1>Something went wrong</h1><p>Please reload the page. If it keeps happening, sign out and sign in again.</p><button className="btn" onClick={() => window.location.assign('/')}>Reload</button></main>
+    return <main className="center-page"><h1>Something went wrong</h1><p>Please reload the page. If it keeps happening, log out and sign in again.</p><button className="btn" onClick={() => window.location.assign('/')}>Reload</button></main>
   }
 }
 
