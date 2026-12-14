@@ -28,7 +28,7 @@ export default function Home() {
         </div>
         {absent && <Notice title="Your counselor is unavailable">Open <Link to="/student/appointments">My appointments</Link> to rebook or cancel.</Notice>}
         <div className="choice">
-          <button type="button" onClick={book}><span><b>Book a counseling appointment</b><small className="muted">Answer a short well-being assessment, then pick a date and time.</small></span><Icon name="arrow" /></button>
+          <button type="button" onClick={book}><span><b>Book a counseling appointment</b><small className="muted">Answer a short well-being scale, then pick a date and time.</small></span><Icon name="arrow" /></button>
           <button type="button" onClick={peer}><span><b>Have a peer talk with a Kaabag</b><small className="muted">Talk with a Student Peer Facilitator in the chat.</small></span><Icon name="arrow" /></button>
         </div>
         {upcoming && slot && (

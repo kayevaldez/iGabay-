@@ -17,7 +17,7 @@ export default function WellbeingAnalytics({ role = 'associate' }) {
     <Shell role={role}>
       <div className="page" style={{ maxWidth: 1100 }}>
         <div className="head">
-          <div><p className="eyebrow">Reports & analytics</p><h1>Well-being scale analytics</h1><p className="lead">{d.title} · {d.assessments} assessments</p></div>
+          <div><p className="eyebrow">Reports & analytics</p><h1>Well-being scale analytics</h1><p className="lead">{d.title} · {d.assessments} well-being scales</p></div>
           <div className="row"><span className="badge badge-sample">Sample data — replace with real counts</span><Link className="btn btn-outline" to={back}>Back to dashboard</Link></div>
         </div>
         <Chips items={TABS} value={tab} onChange={setTab} />

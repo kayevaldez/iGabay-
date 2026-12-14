@@ -59,7 +59,7 @@ export default function FollowUpRecord() {
             </dl>
             <div className="row" style={{ marginTop: 14 }}>
               <button className="btn btn-outline btn-sm" onClick={openChange}>Change schedule</button>
-              {assess ? <button className="btn btn-outline btn-sm" onClick={() => setAnswers(true)}>View well-being answers</button> : <span className="help">No assessment submitted</span>}
+              {assess ? <button className="btn btn-outline btn-sm" onClick={() => setAnswers(true)}>View well-being answers</button> : <span className="help">No well-being scale submitted </span>}
             </div>
           </section>
           <section className="card">
@@ -86,7 +86,7 @@ export default function FollowUpRecord() {
         </Modal>
       )}
       {answers && assess && (
-        <Modal size="small" title="Well-being assessment answers" subtitle={`${fullName(student)} · not a clinical diagnosis`} onClose={() => setAnswers(false)} footer={<button className="btn" onClick={() => setAnswers(false)}>Close</button>}>
+        <Modal size="small" title="Well-being scale answers" subtitle={`${fullName(student)} · not a clinical diagnosis`} onClose={() => setAnswers(false)} footer={<button className="btn" onClick={() => setAnswers(false)}>Close</button>}>
           <dl className="kv" style={{ gridTemplateColumns: '1fr' }}>
             {QUESTIONS.map((q, i) => <div key={q}><dt style={{ fontSize: '.68rem' }}>{q}</dt><dd>{answerText(assess.scores[i])}</dd></div>)}
             <div><dt style={{ fontSize: '.68rem' }}>Main concern</dt><dd>{concernText(assess)}</dd></div>

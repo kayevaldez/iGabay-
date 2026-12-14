@@ -63,7 +63,7 @@ export default function Outcome() {
               <dt>Date & time</dt><dd>{fmtStamp(slot.date, slot.start)}</dd>
               <dt>Email</dt><dd>{student.email}</dd>
               <dt>Contact number</dt><dd>{student.contactNumber || 'Not provided'}</dd>
-              <dt>Assessment</dt><dd>{assess ? <button type="button" className="link" onClick={() => setShowAnswers(true)}>View answers</button> : 'Not submitted'}</dd>
+              <dt>Well-being scale</dt><dd>{assess ? <button type="button" className="link" onClick={() => setShowAnswers(true)}>View answers</button> : 'Not submitted'}</dd>
             </dl>
           </section>
           <section className="card stack">
@@ -85,7 +85,7 @@ export default function Outcome() {
         </form>
       </div>
       {showAnswers && assess && (
-        <Modal size="small" title="Well-being assessment answers" subtitle={`${fullName(student)} · submitted with the ${fmtShort(slot.date)} booking. Not a clinical diagnosis.`} onClose={() => setShowAnswers(false)}
+        <Modal size="small" title="Well-being scale answers" subtitle={`${fullName(student)} · submitted with the ${fmtShort(slot.date)} booking. Not a clinical diagnosis.`} onClose={() => setShowAnswers(false)}
           footer={<button className="btn" onClick={() => setShowAnswers(false)}>Close</button>}>
           <dl className="kv" style={{ gridTemplateColumns: '1fr' }}>
             {QUESTIONS.map((q, i) => <div key={q}><dt style={{ fontSize: '.68rem' }}>{q}</dt><dd>{answerText(assess.scores[i])}</dd></div>)}

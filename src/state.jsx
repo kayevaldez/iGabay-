@@ -85,13 +85,13 @@ export function AppProvider({ children }) {
       // ----- student chat (Figma S03 to S08, R03, R05, R06) -----
       chooseBook: (studentId) => mutate((d) => {
         closeButtons(d, studentId)
-        push(d, studentId, { kind: 'me', text: TEXT.book }, { kind: 'bot', text: 'Before we book, please answer a short well-being assessment.' })
+        push(d, studentId, { kind: 'me', text: TEXT.book }, { kind: 'bot', text: 'Before we book, please answer a short well-being scale.' })
         d.draft = { slotId: null, rebookId: null, step: 'assessment' }
       }),
       chooseRebook: (studentId, appointmentId) => mutate((d) => {
         closeButtons(d, studentId)
         push(d, studentId,
-          { kind: 'bot', text: 'Your counselor is unavailable on your appointment day. You can rebook without answering the assessment again.' },
+          { kind: 'bot', text: 'Your counselor is unavailable on your appointment day. You can rebook without answering the well-being scale again.' },
           { kind: 'me', text: 'Rebook appointment' })
         d.draft = { slotId: null, rebookId: appointmentId, step: 'date' }
       }),
@@ -111,7 +111,7 @@ export function AppProvider({ children }) {
       }),
       submitAssessment: (studentId, scores, concern, other = '') => mutate((d) => {
         d.assessments[studentId] = { scores, concern, other, submittedAt: todayISO() }
-        push(d, studentId, { kind: 'me', text: 'Assessment submitted', seen: true },
+        push(d, studentId, { kind: 'me', text: 'Well-being scale submitted', seen: true },
           { kind: 'bot', text: 'Thank you. Here is your appointment form with your details.' }, { kind: 'card', card: 'form' })
         d.draft.step = 'date'
       }),
