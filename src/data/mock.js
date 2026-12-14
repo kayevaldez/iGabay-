@@ -6,7 +6,7 @@ export const COUNSELOR_ID = 5
 
 const rawUsers = [
   { id: 1, email: 'alexa.jabien' + DOMAIN, firstName: 'Alexa', lastName: 'Jabien', contactNumber: '09170000001', role: 'student', status: 'active', createdAt: '2026-10-05' },
-  { id: 2, email: 'student.b@gmail.com', firstName: 'Student', lastName: 'B', contactNumber: '09170000002', role: 'student', status: 'active', createdAt: '2026-10-05' },
+    { id: 2, email: 'student.b' + DOMAIN, firstName: 'Student', lastName: 'B', contactNumber: '09170000002', role: 'student', status: 'active', createdAt: '2026-10-05' },
   { id: 3, email: 'student.c' + DOMAIN, firstName: 'Student', lastName: 'C', contactNumber: '09170000003', role: 'student', status: 'active', createdAt: '2026-10-06' },
   { id: 4, email: 'student.d' + DOMAIN, firstName: 'Student', lastName: 'D', contactNumber: '', role: 'student', status: 'inactive', createdAt: '2026-10-06' },
   { id: 5, email: 'kaye.valdez' + DOMAIN, firstName: 'Kaye', lastName: 'Valdez', contactNumber: '09170000005', role: 'counselor', status: 'active', createdAt: '2026-09-20' },
