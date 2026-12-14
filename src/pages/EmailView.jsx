@@ -33,7 +33,7 @@ export default function EmailView() {
                 <button className="btn" onClick={() => act(() => { chooseRebook(student.id, a.id); go('/student/chat') })}>Rebook appointment</button>
                 <button className="btn btn-outline" onClick={() => act(() => { cancelAppointment(a.id); go(`/student/appointments/cancelled/${a.id}`) })}>Cancel appointment</button>
               </div>
-              <small>Rebooking takes you straight to Select date. You do not need to answer the assessment again.</small>
+              <small>Rebooking takes you straight to Select date. You do not need to answer the well-being scale again.</small>
             </>
           )}
         </div>

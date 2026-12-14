@@ -58,7 +58,7 @@ export default function Appointments() {
                 <section className="card">
                   <div className="card-head"><h2>{when(absent)}</h2><StatusBadge status={absent.status} needsAction /></div>
                   <dl className="kv"><dt>Counselor</dt><dd>{fullName(byId(absent.counselorId))}</dd></dl>
-                  <p className="muted" style={{ fontSize: '.78rem' }}>Rebooking takes you straight to Select date. You do not need to answer the assessment again.</p>
+                  <p className="muted" style={{ fontSize: '.78rem' }}>Rebooking takes you straight to Select date. You do not need to answer the well-being scale again.</p>
                   <div className="row" style={{ marginTop: 10 }}>
                     <button className="btn" onClick={() => { chooseRebook(user.id, absent.id); go('/student/chat') }}>Rebook appointment</button>
                     <button className="btn btn-outline" onClick={() => setConfirm(absent)}>Cancel appointment</button>

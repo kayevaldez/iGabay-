@@ -179,7 +179,7 @@ export default function Chat() {
       {draft.step === 'assessment' && <AssessmentModal onClose={() => setStep(null)} onSubmit={(s, c, o) => submitAssessment(user.id, s, c, o)} />}
       {draft.step === 'date' && (
         <Modal size="wide" title={rebook ? 'Rebook — select a new date' : 'Select date'} onClose={() => { setSlotError(false); setStep(null) }}
-          subtitle={rebook ? `No need to answer the assessment again. Counselor: ${fullName(counselor)}` : `Only the counselor's open dates and times can be chosen. Counselor: ${fullName(counselor)}`}
+          subtitle={rebook ? `No need to answer the well-being scale again. Counselor: ${fullName(counselor)}` : `Only the counselor's open dates and times can be chosen. Counselor: ${fullName(counselor)}`}
           footer={<>
             {rebook ? <button className="btn btn-outline" onClick={cancelInstead}>Cancel instead</button> : <button className="btn btn-outline" onClick={() => { setSlotError(false); setStep(null) }}>Back to form</button>}
             <button className="btn" disabled={!slot} onClick={() => { setSlotError(false); confirmDateTime(user.id) }}>Use this date & time</button>
@@ -192,9 +192,9 @@ export default function Chat() {
         <Modal size="small" title={rebook ? 'Review your new schedule' : 'Review your appointment'} subtitle={rebook ? 'Check the new date before you submit.' : 'Check your details before you submit.'} onClose={() => setStep(null)}
           footer={<><button className="btn btn-outline" onClick={() => setStep(null)}>Back to form</button><button className="btn" onClick={submitRef}>{rebook ? 'Submit replacement' : 'Submit appointment'}</button></>}>
           {rebook ? (
-            <dl className="kv"><dt>Counselor</dt><dd>{fullName(counselor)}</dd><dt>Old schedule</dt><dd><s>{fmtDayStamp(oldSlot.date, oldSlot.start)}</s></dd><dt>New schedule</dt><dd>{fmtDayStamp(slot.date, slot.start)}</dd><dt>Well-being assessment</dt><dd>Kept from your first booking</dd></dl>
+            <dl className="kv"><dt>Counselor</dt><dd>{fullName(counselor)}</dd><dt>Old schedule</dt><dd><s>{fmtDayStamp(oldSlot.date, oldSlot.start)}</s></dd><dt>New schedule</dt><dd>{fmtDayStamp(slot.date, slot.start)}</dd><dt>Well-being scale</dt><dd>Kept from your first booking</dd></dl>
           ) : (
-            <dl className="kv"><dt>Student</dt><dd>{fullName(user)}</dd><dt>Email</dt><dd>{user.email}</dd><dt>Counselor</dt><dd>{fullName(counselor)}</dd><dt>Date</dt><dd>{fmtDay(slot.date)}</dd><dt>Time</dt><dd>{fmtTime(slot.start)}</dd><dt>Well-being assessment</dt><dd>Submitted</dd></dl>
+            <dl className="kv"><dt>Student</dt><dd>{fullName(user)}</dd><dt>Email</dt><dd>{user.email}</dd><dt>Counselor</dt><dd>{fullName(counselor)}</dd><dt>Date</dt><dd>{fmtDay(slot.date)}</dd><dt>Time</dt><dd>{fmtTime(slot.start)}</dd><dt>Well-being scale</dt><dd>Submitted</dd></dl>
           )}
         </Modal>
       )}

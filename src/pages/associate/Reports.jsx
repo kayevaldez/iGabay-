@@ -39,7 +39,7 @@ export default function Reports({ role = 'associate' }) {
               <section className="card"><h2>Students who booked, by year level</h2><Rows rows={withPct(d.years, YEAR_LEVELS)} /><small>Total: {d.booked.toLocaleString()} students</small></section>
             </div>
             <div className="charts even">
-              <section className="card"><h2>Concerns</h2><small>From the concern chosen in the well-being assessment</small><Rows rows={withPct(d.concerns, CONCERN_LABELS)} /></section>
+              <section className="card"><h2>Concerns</h2><small>From the concern chosen in the well-being scale</small><Rows rows={withPct(d.concerns, CONCERN_LABELS)} /></section>
               <section className="card">
                 <div className="card-head"><h2>Well-being scale</h2><Link className="link" to={`${base}/wellbeing`}>View well-being analytics →</Link></div>
                 <div className="big">{d.average.toFixed(1)} <small style={{ fontSize: '.75rem', fontWeight: 400 }}>average score (0 to 5)</small></div>
