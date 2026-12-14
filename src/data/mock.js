@@ -1,6 +1,6 @@
 // Sample data that follows the iGabay SRS (data dictionary) and the Figma screens.
 // All names, numbers and dates below are sample values. Edit them here.
-export const DEMO_PASSWORD = 'igabay123'
+export const DEMO_PASSWORD = 'Igabay@123'
 export const DOMAIN = '@msunaawan.edu.ph'
 export const COUNSELOR_ID = 5
 
