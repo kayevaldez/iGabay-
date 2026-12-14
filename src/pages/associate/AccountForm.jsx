@@ -4,7 +4,7 @@ import { useApp } from '../../state'
 import Shell from '../../components/Shell'
 import { Field, Notice } from '../../components/ui'
 import { ROLE_LABEL } from '../../roles'
-import { allowedEmail, fullName, universityEmail } from '../../utils'
+import { fullName, universityEmail } from '../../utils'
 
 const STRONG = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
 
@@ -30,7 +30,7 @@ export default function AccountForm() {
     if (!name) next.name = 'Full name is required.'
     else if (name.length > 100) next.name = 'Full name can be up to 100 characters.'
     if (!f.email.trim()) next.email = 'Email address is required.'
-    else if (f.role === 'student' ? !universityEmail(f.email) : !allowedEmail(f.email.trim())) next.email = f.role === 'student' ? 'Students must use a university email (name@msunaawan.edu.ph).' : 'Use a valid @msunaawan.edu.ph or @gmail.com address.'
+    else if (!universityEmail(f.email)) next.email = 'Use a university email (name@msunaawan.edu.ph).'
     else if (db.users.some((u) => u.email.toLowerCase() === f.email.trim().toLowerCase() && u.id !== (editing && editing.id))) next.email = 'This email address is already used.'
     if (f.contact && !/^09\d{9}$/.test(f.contact)) next.contact = 'Enter 11 digits that start with 09.'
     if (!editing && !f.password) next.password = 'A temporary password is required.'
