@@ -43,7 +43,7 @@ Workflow: feature branch → pull request → green CI check and Vercel preview 
 
 ## Sample accounts
 
-Password for all: `igabay123`. On the login page, each role button fills in its sample account. You can sign in with the email or the username (the part before the @). Sample code for all verification screens: `481072`.
+Password for all: `Igabay@123`. On the login page, each role button fills in its sample account. You can sign in with the email or the username (the part before the @). Sample code for all verification screens: `481072`.
 
 | Role | Email |
 |---|---|
