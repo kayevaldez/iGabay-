@@ -41,6 +41,22 @@ Open http://localhost:8080. The `-p 8080:80` part connects port 8080 on your com
 
 Workflow: feature branch → pull request → green CI check and Vercel preview → merge → production.
 
+## Evidence
+
+![Live site](docs/evidence/live-site-incognito.png)
+
+![Docker Desktop](docs/evidence/docker-running.png)
+
+![Docker localhost](docs/evidence/docker-localhost.png)
+
+![GitHub Actions](docs/evidence/actions-green.png)
+
+![Pull request](docs/evidence/pr-checks-vercel.png)
+
+![Commits](docs/evidence/pr-commits.png)
+
+![Closed pull requests](docs/evidence/closed-prs.png)
+
 ## Sample accounts
 
 Password for all: `Igabay@123`. On the login page, each role button fills in its sample account. You can sign in with the email or the username (the part before the @). Sample code for all verification screens: `481072`.
