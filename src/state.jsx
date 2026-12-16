@@ -137,7 +137,7 @@ export function AppProvider({ children }) {
         mail(d, studentId, id, 'appointment details', 'Your iGabay appointment details')
         const me = d.users.find((u) => u.id === studentId)
         push(d, studentId, { kind: 'me', text: 'Submit appointment', seen: true }, { kind: 'bot', text: 'Your appointment is booked.' },
-          { kind: 'card', card: 'booked', appointmentId: id }, { kind: 'bot', text: `The same details were sent to your Gmail: ${me.email}` })
+          { kind: 'card', card: 'booked', appointmentId: id }, { kind: 'bot', text: `The same details were sent to your university email: ${me.email}` })
         d.draft = { ...EMPTY_DRAFT }
         return id
       }),
@@ -151,7 +151,7 @@ export function AppProvider({ children }) {
         mail(d, studentId, a.id, 'appointment details', 'Your appointment was rescheduled')
         const me = d.users.find((u) => u.id === studentId)
         push(d, studentId, { kind: 'me', text: 'Submit replacement', seen: true }, { kind: 'bot', text: 'Your appointment is rescheduled.' },
-          { kind: 'card', card: 'rescheduled', appointmentId: a.id }, { kind: 'bot', text: `The same details were sent to your Gmail: ${me.email}` })
+          { kind: 'card', card: 'rescheduled', appointmentId: a.id }, { kind: 'bot', text: `The same details were sent to your university email: ${me.email}` })
         d.draft = { ...EMPTY_DRAFT }
         return a.id
       }),
