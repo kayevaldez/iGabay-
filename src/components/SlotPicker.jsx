@@ -61,13 +61,15 @@ export default function SlotPicker({ selectedId, onSelect }) {
             <div className="slots">
               {times.map((s) => {
                 const chosen = s.id === selectedId
-                if (s.status === 'unavailable') return <button key={s.id} type="button" className="slot off" aria-disabled="true" onClick={() => setWarn(null)}>{fmtTime(s.start)}<small>Unavailable</small></button>
+                if (s.status === 'unavailable') return <button key={s.id} type="button" className="slot off" aria-disabled="true" onClick={() => setWarn({ ...s, off: true })}>{fmtTime(s.start)}<small>Unavailable</small></button>
                 if (s.status === 'booked' && !chosen) return <button key={s.id} type="button" className="slot booked" aria-disabled="true" onClick={() => setWarn(s)}>{fmtTime(s.start)}<small>Booked</small></button>
                 return <button key={s.id} type="button" className={`slot${chosen ? ' sel' : ''}`} aria-pressed={chosen} onClick={() => { setWarn(null); onSelect(s.id) }}>{fmtTime(s.start)}{chosen && <small>Selected</small>}</button>
               })}
             </div>
           ) : <p className="muted">Pick a day to see the open times.</p>}
-          {warn && <div style={{ marginTop: 12 }}><Notice title="That time is already booked">{fmtTime(warn.start)} is unavailable. Please choose another open time.</Notice></div>}
+          {warn && <div style={{ marginTop: 12 }}>{warn.off
+            ? <Notice title="That time is unavailable">The counselor is not available at {fmtTime(warn.start)}. Please choose another open time.</Notice>
+            : <Notice title="That time is already booked">{fmtTime(warn.start)} is unavailable. Please choose another open time.</Notice>}</div>}
           <div className="legend"><span><i className="l-sel" />Selected</span><span><i />Open</span><span><i className="l-book" />Booked</span><span><i className="l-off" />Unavailable</span></div>
         </div>
       </div>
