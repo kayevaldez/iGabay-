@@ -29,7 +29,7 @@ export const studentProfiles = {
 // Contact information used to send verification codes (Profile settings, Figma PS03)
 export const contacts = {
   1: [
-    { id: 1, kind: 'gmail', value: 'alexa.jabien@gmail.com', addedAt: '2026-10-05' },
+    { id: 1, kind: 'gmail', value: 'alexa.jabien@msunaawan.edu.ph', addedAt: '2026-10-05' },
     { id: 2, kind: 'mobile', value: '9170000001', addedAt: '2026-10-05' },
   ],
 }
