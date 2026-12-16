@@ -16,7 +16,7 @@ export default function FollowUps() {
         {loading ? <Loading label="Loading…" /> : list.length === 0 ? <EmptyState icon="phone" title="No missed follow-ups">Students who miss a follow-up will show here.</EmptyState> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Student</th><th>Session date</th><th>Counselor</th><th>Gmail</th><th>Contact number</th></tr></thead>
+              <thead><tr><th>Student</th><th>Session date</th><th>Counselor</th><th>University email</th><th>Contact number</th></tr></thead>
               <tbody>{list.map((f) => { const s = byId(f.studentId); const rec = db.caseRecords.find((c) => c.id === f.caseRecordId); const appt = db.appointments.find((a) => a.id === rec.appointmentId); return (
                 <tr key={f.id}>
                   <td>{fullName(s)}</td><td>{fmtShort(f.sessionDate)}</td><td>{fullName(byId(appt.counselorId))}</td>
