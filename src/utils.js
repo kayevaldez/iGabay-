@@ -15,8 +15,6 @@ export const fmtDayStamp = (date, time) => `${fmtDay(date)} · ${fmtTime(time)}`
 export const fullName = (u) => (u ? `${u.firstName} ${u.lastName}`.trim() : 'Unknown user')
 export const initials = (u) => (u ? `${u.firstName[0] || ''}${(u.lastName || u.firstName.split(' ')[1] || '')[0] || ''}`.toUpperCase() : '?')
 export const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
-// The accounts form accepts only university or Gmail addresses (Figma A04)
-export const allowedEmail = (e) => /^[^\s@]+@(msunaawan\.edu\.ph|gmail\.com)$/i.test(e)
 export const clock = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` }
 
 // ----- passwords, usernames and contact details (sign up, forgot password, profile settings) -----
@@ -29,7 +27,6 @@ export const PASSWORD_RULES = [
 ]
 export const passwordOk = (p) => PASSWORD_RULES.every(([, test]) => test(p))
 export const usernameOf = (u) => (u ? u.username || u.email.split('@')[0] : '')
-export const validGmail = (e) => /^[^\s@]+@gmail\.com$/i.test(e.trim())
 export const universityEmail = (e) => /^[^\s@]+@msunaawan\.edu\.ph$/i.test(e.trim())
 // mobile numbers are kept as ten digits that start with 9 (shown as +63 9XX XXX XXXX); a stored 09... number is converted
 export const mobileDigits = (v) => String(v || '').replace(/\D/g, '').replace(/^63/, '').replace(/^0/, '')
