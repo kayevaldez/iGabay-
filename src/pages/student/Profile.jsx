@@ -5,7 +5,7 @@ import { SAMPLE_CODE } from '../../data/mock'
 import Shell from '../../components/Shell'
 import Icon from '../../components/Icon'
 import { CodeInput, Field, Modal, Notice, PasswordInput, PasswordRules, Toast } from '../../components/ui'
-import { fmtMobile, fmtShort, fullName, initials, mobileDigits, maskEmail, maskMobile, passwordOk, usernameOf, validGmail, validMobile } from '../../utils'
+import { fmtMobile, fmtShort, fullName, initials, mobileDigits, maskEmail, maskMobile, passwordOk, usernameOf, universityEmail, validMobile } from '../../utils'
 
 function Avatar({ user, large }) {
   return <span className={`avatar${large ? ' lg' : ''}`} aria-hidden="true">{user.avatar ? <img src={user.avatar} alt="" /> : initials(user)}</span>
@@ -63,7 +63,7 @@ export default function Profile({ tab = 'manage' }) {
   const closeModal = () => { setModal(null); setValue(''); setCode(''); setModalError('') }
   const sendCode = () => {
     if (modal.type === 'gmail') {
-      if (!validGmail(value)) { setModalError('gmail'); return }
+      if (!universityEmail(value)) { setModalError('gmail'); return }
       if (contacts.some((c) => c.kind === 'gmail' && c.value.toLowerCase() === value.trim().toLowerCase())) { setModalError('used'); return }
     } else if (!validMobile(value)) { setModalError('mobile'); return }
     setModalError(''); setModal({ ...modal, step: 2 })
@@ -72,7 +72,7 @@ export default function Profile({ tab = 'manage' }) {
     if (code !== SAMPLE_CODE) { setModalError('code'); return }
     const gmail = modal.type === 'gmail'
     addContact(user.id, modal.type, gmail ? value.trim().toLowerCase() : mobileDigits(value.replace(/[\s-]/g, '')))
-    closeModal(); setToast(gmail ? 'Gmail address added and verified.' : 'Mobile number added and verified.')
+    closeModal(); setToast(gmail ? 'University email added and verified.' : 'Mobile number added and verified.')
   }
   const remove = () => {
     const c = modal.contact
@@ -125,7 +125,7 @@ export default function Profile({ tab = 'manage' }) {
   const rowOf = (c) => (
     <div className="contact" key={c.id}>
       <span className="ico"><Icon name={c.kind === 'gmail' ? 'mail' : 'phone'} /></span>
-      <div><b>{c.kind === 'gmail' ? c.value : fmtMobile(c.value)}</b><small>{c.kind === 'gmail' ? 'Gmail' : 'Mobile number'} · Added {fmtShort(c.addedAt)}</small></div>
+      <div><b>{c.kind === 'gmail' ? c.value : fmtMobile(c.value)}</b><small>{c.kind === 'gmail' ? 'University email' : 'Mobile number'} · Added {fmtShort(c.addedAt)}</small></div>
       <button className="btn btn-outline btn-sm" onClick={() => setModal({ type: 'delete', contact: c })}><Icon name="trash" size={14} />{c.kind === 'gmail' ? 'Delete Email Address' : 'Delete Mobile Number'}</button>
     </div>
   )
@@ -175,7 +175,7 @@ export default function Profile({ tab = 'manage' }) {
             <div className="stack">
               <section className="card">
                 <div className="card-head"><div><h2>Contact Information</h2><small>Used to send verification codes.</small></div><button className="btn" onClick={() => setModal({ type: 'add' })}><Icon name="plus" size={14} />Add New Contact Info</button></div>
-                {contacts.length === 0 ? <p className="help">No contact information yet. Add a Gmail address or mobile number to receive codes.</p> : contacts.map(rowOf)}
+                {contacts.length === 0 ? <p className="help">No contact information yet. Add a university email or mobile number to receive codes.</p> : contacts.map(rowOf)}
               </section>
               <form className="card stack" onSubmit={submitPassword} noValidate>
                 <h2 style={{ margin: 0 }}>Change Password</h2>
@@ -195,14 +195,14 @@ export default function Profile({ tab = 'manage' }) {
 
       {modal && modal.type === 'add' && (
         <Modal size="small" title="Add New Contact Info" subtitle="Choose what to add." onClose={closeModal} footer={<button className="btn btn-outline" onClick={closeModal}>Cancel</button>}>
-          <button className="pick" onClick={() => setModal({ type: 'gmail', step: 1 })}><span className="ico"><Icon name="mail" /></span><span><b>Add Gmail Address</b><small>We will send a code to verify it</small></span><Icon name="arrow" size={16} /></button>
+          <button className="pick" onClick={() => setModal({ type: 'gmail', step: 1 })}><span className="ico"><Icon name="mail" /></span><span><b>Add University Email</b><small>We will send a code to verify it</small></span><Icon name="arrow" size={16} /></button>
           <button className="pick" onClick={() => setModal({ type: 'mobile', step: 1 })}><span className="ico"><Icon name="phone" /></span><span><b>Add Mobile Number</b><small>We will send an SMS code to verify it</small></span><Icon name="arrow" size={16} /></button>
         </Modal>
       )}
       {modal && modal.type === 'gmail' && modal.step === 1 && (
-        <Modal size="small" title="Add Gmail Address" subtitle="Step 1 of 2" onClose={closeModal} footer={<><button className="btn btn-outline" onClick={() => { setModal({ type: 'add' }); setModalError('') }}>Back</button><button className="btn" onClick={sendCode}>Send verification code</button></>}>
-          {gmailErr && <div style={{ marginBottom: 10 }}><Notice title={gmailErr === 'used' ? 'This Gmail address is already added' : 'Enter a valid Gmail address'}>{gmailErr === 'used' ? 'Use a different Gmail address.' : 'The address must end with @gmail.com.'}</Notice></div>}
-          <Field id="gm" label="Gmail address" error={gmailErr === 'gmail' ? 'Enter a valid Gmail address (example@gmail.com).' : ''}><input id="gm" className="input" value={value} onChange={(e) => setValue(e.target.value)} /></Field>
+        <Modal size="small" title="Add University Email" subtitle="Step 1 of 2" onClose={closeModal} footer={<><button className="btn btn-outline" onClick={() => { setModal({ type: 'add' }); setModalError('') }}>Back</button><button className="btn" onClick={sendCode}>Send verification code</button></>}>
+          {gmailErr && <div style={{ marginBottom: 10 }}><Notice title={gmailErr === 'used' ? 'This university email is already added' : 'Enter a valid university email'}>{gmailErr === 'used' ? 'Use a different university email.' : 'The address must end with @msunaawan.edu.ph.'}</Notice></div>}
+          <Field id="gm" label="University email" error={gmailErr === 'gmail' ? 'Enter a valid university email (name@msunaawan.edu.ph).' : ''}><input id="gm" className="input" value={value} onChange={(e) => setValue(e.target.value)} /></Field>
         </Modal>
       )}
       {modal && modal.type === 'mobile' && modal.step === 1 && (
@@ -214,7 +214,7 @@ export default function Profile({ tab = 'manage' }) {
         </Modal>
       )}
       {modal && (modal.type === 'gmail' || modal.type === 'mobile') && modal.step === 2 && (
-        <Modal size="small" title={modal.type === 'gmail' ? 'Add Gmail Address' : 'Add Mobile Number'} subtitle="Step 2 of 2" onClose={closeModal}
+        <Modal size="small" title={modal.type === 'gmail' ? 'Add University Email' : 'Add Mobile Number'} subtitle="Step 2 of 2" onClose={closeModal}
           footer={<><button className="btn btn-outline" onClick={() => { setModal({ ...modal, step: 1 }); setCode(''); setModalError('') }}>Back</button><button className="btn" disabled={code.length < 6} onClick={confirmCode}>Confirm and save</button></>}>
           {codeErr && <div style={{ marginBottom: 10 }}><Notice title="Incorrect or expired code">Check the code, or resend a new one.</Notice></div>}
           <p className="help" style={{ marginTop: 0 }}>{modal.type === 'gmail' ? 'Enter the code we sent to ' : 'Enter the code we sent by SMS to '}<b>{modal.type === 'gmail' ? value.trim() : fmtMobile(value)}</b>.</p>
@@ -231,8 +231,8 @@ export default function Profile({ tab = 'manage' }) {
       )}
       {choose && (
         <Modal size="small" title="Where should we send your code?" subtitle="Choose a registered contact." onClose={() => setChoose(false)} footer={<button className="btn btn-outline" onClick={() => setChoose(false)}>Cancel</button>}>
-          {contacts.length === 0 ? <Notice title="No contact information">Add a Gmail address or mobile number first.</Notice> : contacts.map((c) => (
-            <button key={c.id} className="pick" onClick={() => sendVerify(c)}><span className="ico"><Icon name={c.kind === 'gmail' ? 'mail' : 'phone'} /></span><span><b>{c.kind === 'gmail' ? 'Gmail' : 'Mobile number'}</b><small>{c.kind === 'gmail' ? maskEmail(c.value) : maskMobile(c.value)}</small></span><Icon name="arrow" size={16} /></button>
+          {contacts.length === 0 ? <Notice title="No contact information">Add a university email or mobile number first.</Notice> : contacts.map((c) => (
+            <button key={c.id} className="pick" onClick={() => sendVerify(c)}><span className="ico"><Icon name={c.kind === 'gmail' ? 'mail' : 'phone'} /></span><span><b>{c.kind === 'gmail' ? 'University email' : 'Mobile number'}</b><small>{c.kind === 'gmail' ? maskEmail(c.value) : maskMobile(c.value)}</small></span><Icon name="arrow" size={16} /></button>
           ))}
         </Modal>
       )}

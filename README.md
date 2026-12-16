@@ -59,7 +59,7 @@ The sample data is in `src/data/mock.js` (report numbers are in `src/data/analyt
 | Role | Screens |
 |---|---|
 | Everyone | Login and login error, Sign up (with error screens and Account created), Forgot password (choose contact, enter code, new password, back to sign in) |
-| Student | Home, Chat (assessment, appointment form, select date, review, booked), My appointments (empty, cancel confirm, cancelled, counselor unavailable, rebook, review replacement, rescheduled), Profile settings (Manage Account, edit profile, Login and Recovery: add or delete Gmail and mobile number with code, change password with code) |
+| Student | Home, Chat (assessment, appointment form, select date, review, booked), My appointments (empty, cancel confirm, cancelled, counselor unavailable, rebook, review replacement, rescheduled), Profile settings (Manage Account, edit profile, Login and Recovery: add or delete university email and mobile number with code, change password with code) |
 | Kaabag | Peer talks (empty, chat with a student, conversation ended, reconnect to the chatbot) |
 | Guidance Counselor | My appointments, Record outcome (assessment answers, follow-up date check), Outcome saved, Follow-ups (list and calendar, filters), Follow-up record (change schedule, well-being answers, history, record progress), Analytics (weekly, monthly, yearly, well-being), access denied page |
 | Guidance Associate | Appointments and requests, Appointment details (read-only counselor outcome), Send absence email, Email sent, sample email, Accounts (create, deactivate, saved), Counselor availability (add time slot), Follow-up contact, Reports (weekly, monthly, yearly), Well-being scale analytics |
